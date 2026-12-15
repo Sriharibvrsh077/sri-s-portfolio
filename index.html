@@ -54,14 +54,14 @@ button{border:0;background:none;padding:0}
 .button:hover,.round:hover,.choices button:hover{border-color:#ffffff90;transform:translateY(-2px);background:#ffffff13}
 .primary:hover{border-color:#ff9766;background:#ff9766}
 .button:active,.round:active,.choices button:active{transform:scale(.976)}
-/* The birth chart sits to the right of the introduction. */
+/* The solar system sits to the right of the introduction. */
 #home{isolation:isolate;position:relative;overflow:hidden}
 .orbit-layer{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .art{position:relative;aspect-ratio:1.5;pointer-events:none;overflow:hidden;mask-image:radial-gradient(ellipse 55% 51% at 50% 50%,black 74%,transparent 100%);mix-blend-mode:screen}
 .art>canvas,.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .art>canvas{z-index:1}
 .art.playing>img{opacity:0}
-.kundli{position:absolute;left:min(73%,50% + 420px);top:50%;transform:translate(-50%,-50%);width:min(50vw,84svh,860px);aspect-ratio:1}
+.orrery{position:absolute;left:min(73%,50% + 420px);top:50%;transform:translate(-50%,-50%);width:min(50vw,84svh,860px);aspect-ratio:1}
 .intro{position:relative;pointer-events:none;display:flex;align-items:center;min-height:max(705px,100svh);padding:calc(var(--top) + 66px) 0 137px}
 .copy{padding-left:min(1.25vw,24px)}
 .copy,.lower{pointer-events:auto}
@@ -194,14 +194,14 @@ dialog[open]{animation:rise .34s var(--ease)}
  h1{width:min(36vw,73svh);margin-block:16px}
  .lede{font-size:1.085rem;margin-top:14px}
  .copy .row{margin-top:23px}.lower{bottom:19px}
- .kundli{width:min(47vw,80svh)}
+ .orrery{width:min(47vw,80svh)}
 }
 @media(max-width:1150px){
  :root{--edge:5.65vw}
  .copy{padding-left:0}
  h1{width:37vw}
  .lede{max-width:min(41vw,24em)}
- .kundli{left:75%;width:min(51vw,80svh)}
+ .orrery{left:75%;width:min(51vw,80svh)}
  .button{padding:0 1.22rem;gap:9px;font-size:.98rem;height:3.19rem}
  .resume{height:2.68rem}
  .demo{font-size:.915rem;height:2.88rem}
@@ -226,7 +226,7 @@ dialog[open]{animation:rise .34s var(--ease)}
  #nav a{padding:18px 0;font-size:1.15rem;border-top:1px solid var(--hair)}
  #nav a:after{display:none}#nav a[aria-current]{color:var(--orange)}
  #home{--art:clamp(270px,min(88vw,42svh),470px)}
- .kundli{width:var(--art);left:50%;top:calc(var(--top) + .54 * var(--art))}
+ .orrery{width:var(--art);left:50%;top:calc(var(--top) + .54 * var(--art))}
  .intro{min-height:max(695px,100svh);text-align:center;justify-content:center;padding-top:calc(var(--top) + 1.1 * var(--art));padding-bottom:103px}
  .copy{width:100%}
  .copy .eyebrow{justify-content:center;font-size:.81rem}
@@ -274,7 +274,7 @@ dialog[open]{animation:rise .34s var(--ease)}
  .copy .eyebrow:after{display:none}
  h1{width:88%;margin-left:0}
  .role{font-size:1.25rem}.lede{font-size:1rem;margin-left:0}
- .kundli{top:50%;width:min(43vw,84svh);left:76%}
+ .orrery{top:50%;width:min(43vw,84svh);left:76%}
 }
 @media(max-width:405px){
  :root{--edge:5.1vw;--top:66px}
@@ -316,7 +316,7 @@ html.paused{scroll-behavior:auto}
 .anim .lower{animation:fadeup 1.2s var(--ease) 1.3s backwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
 @keyframes fadein{from{opacity:0}}
-.anim .k-svg{animation:kin 2s var(--ease) .15s backwards}
+.anim .o-svg{animation:kin 2s var(--ease) .15s backwards}
 @keyframes kin{from{opacity:0;transform:scale(.84) rotate(-30deg)}}
 .anim .copy .role,.anim .copy .lede{animation-name:riseb}
 @keyframes riseb{from{transform:translateY(20px);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
@@ -328,7 +328,7 @@ html.paused{scroll-behavior:auto}
 /* Hero scroll-out parallax (--hp is set from the scroll position) */
 #home .copy{transform:translate3d(0,calc(var(--hp,0)*-90px),0);opacity:calc(1 - var(--hp,0)*1.25)}
 #home .lower{opacity:calc(1 - var(--hp,0)*2.4)}
-#home .kundli{transform:translate(-50%,calc(-50% + var(--hp,0)*12%)) rotate(calc(var(--hp,0)*-16deg)) scale(calc(1 + var(--hp,0)*.08))}
+#home .orrery{transform:translate(-50%,calc(-50% + var(--hp,0)*12%)) rotate(calc(var(--hp,0)*-16deg)) scale(calc(1 + var(--hp,0)*.08))}
 /* Starfield: slow parallax plus a mirrored layer that fades in and out */
 .sky{inset:0 0 -630px;transform:translate3d(0,var(--sy,0px),0)}
 .sky:before{content:'';position:absolute;inset:0;background:inherit;transform:scaleX(-1);opacity:0}
@@ -487,54 +487,39 @@ dialog[open]::backdrop{animation:fadein .4s ease}
 @keyframes shake{25%{transform:translate(-.6px,.4px)}75%{transform:translate(.6px,-.4px)}}
 @keyframes liftoff{0%{transform:none}12%{transform:translate(-.8px,.6px)}22%{transform:translate(.8px,0)}100%{transform:translateY(-240px);opacity:0}}
 @media print{#space,.pd{display:none}}
-/* ===== Kundli: Srihari's Rasi (D1) chart, South Indian layout inside a sidereal zodiac wheel ===== */
-.kundli:before{content:'';position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(circle,#ff6a2b24,#ff6a2b0a 42%,transparent 68%);pointer-events:none}
-.k-svg{position:relative;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;-webkit-user-select:none;user-select:none}
-.k-svg .hit{pointer-events:all}
-.k-disc{fill:#06070bb3}
-.k-ring{fill:none;stroke:#ffffff3a;stroke-width:1.3}
-.k-tick{stroke:#ffffff4a;stroke-width:1.3}
-.k-div{stroke:#ffffff2e;stroke-width:1.3}
-.k-spin{fill:none;stroke:#ff804855;stroke-width:1.2;stroke-dasharray:2 14;transform-box:fill-box;transform-origin:center}
-.anim .k-spin{animation:spin 160s linear infinite}
-.k-lsec{fill:#ff804826}
-.k-sign{font:500 15px var(--mono);letter-spacing:.16em;fill:#b9b8bf;text-anchor:middle;dominant-baseline:central}
-.k-sign.on{fill:var(--orange)}
-.k-lane{fill:none;stroke:#ffffff14;stroke-width:1.1}
-.k-lane.node{stroke-dasharray:3 8}
-.k-natal{stroke-width:2.5;stroke-linecap:round;opacity:.7}
-.k-asc{stroke:var(--orange);stroke-width:1.6;stroke-dasharray:5 6}
-.k-asc-head{fill:var(--orange)}
-.k-asc-txt{font:600 13px var(--mono);letter-spacing:.14em;fill:var(--orange);text-anchor:middle;dominant-baseline:central}
-.k-grid{fill:none;stroke:#ffffff4d;stroke-width:1.4}
-.k-mark{stroke:var(--orange);stroke-width:1.6}
-.k-cell{fill:#ffffff00;transition:fill .3s}
-.k-cell.on{fill:#ff804824}
-.k-cell.now{fill:#ffffff0d}
-.k-house{font:500 12px var(--mono);fill:#ffffff5e;text-anchor:end}
-.k-pl{font-size:20px;font-weight:600;text-anchor:middle;dominant-baseline:central}
-.k-pl .d{fill:#a3a2aa;font-weight:400}
-.k-c1,.k-c5{font:500 12.5px var(--mono);letter-spacing:.14em;fill:var(--orange);text-anchor:middle}
-.k-c5{font-size:11.5px;letter-spacing:.1em;fill:#ffb08a}
-.k-c2{font-size:40px;font-weight:600;letter-spacing:-.04em;fill:#faf8f4;text-anchor:middle}
-.k-c3{font-size:16.5px;fill:#d6d4d9;text-anchor:middle}
-.k-c4{font-size:15px;fill:#a2a1a9;text-anchor:middle}
-.k-gr circle.b{stroke:#0006;stroke-width:1}
-.k-gr text{font-size:11.5px;font-weight:700;fill:#130d09;text-anchor:middle;dominant-baseline:central;letter-spacing:-.02em}
-.k-gr.node circle.b{fill:#0b0b11;stroke:currentColor;stroke-width:2.4}
-.k-gr.node text{fill:currentColor}
-.k-gr.on circle.b{stroke:#fff;stroke-width:2.6}
-.k-trail{fill:none;stroke-linecap:round;stroke-width:4.5}
-.anim .k-draw{stroke-dasharray:1;animation:kdraw 2.4s var(--ease) .3s backwards}
-@keyframes kdraw{from{stroke-dashoffset:1}}
-.anim .k-fade{animation:fadein 1s ease backwards;animation-delay:calc(.7s + var(--i,0)*55ms)}
-@media(max-width:900px),(max-aspect-ratio:4/5) and (max-width:1090px){
-  .k-pl{font-size:25px}.k-pl .d,.k-house{display:none}
-  .k-sign{font-size:19px;letter-spacing:.1em}
-  .k-gr text{font-size:13px}
-  .k-c2{font-size:46px}.k-c3{font-size:19px}.k-c4{font-size:17px}.k-c1,.k-c5{font-size:13.5px}
-}
-@media print{.kundli{display:none}}
+/* ===== Orrery: the solar system arranged as it was at the moment Srihari was born ===== */
+.orrery:before{content:'';position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,#ff9a3c30,#ff6a2b10 20%,transparent 58%);pointer-events:none}
+.o-svg{position:relative;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;-webkit-user-select:none;user-select:none}
+.o-svg .hit{pointer-events:all}
+.o-ring{fill:none;stroke:#ffffff30;stroke-width:1.3}
+.o-tick{stroke:#ffffff38;stroke-width:1.2}
+.o-div{stroke:#ffffff26;stroke-width:1.2}
+.o-spin{fill:none;stroke:#ff804850;stroke-width:1.2;stroke-dasharray:2 14;transform-box:fill-box;transform-origin:center}
+.anim .o-spin{animation:spin 160s linear infinite}
+.o-orbit{fill:none;stroke:#ffffff1f;stroke-width:1.2}
+.o-orbit.earth{stroke:#8fd0ff4d;stroke-dasharray:4 6}
+.o-orbit.moon{stroke:#ffffff26;stroke-width:1}
+.o-belt circle{fill:#d9ccb9}
+.o-cap{font:500 13px var(--mono);letter-spacing:.24em;fill:#b3b2b9}
+.o-cap.s{fill:var(--orange)}
+.o-name{font:500 11.5px var(--mono);letter-spacing:.14em;fill:#9f9ea7;text-anchor:middle;transition:fill .3s}
+.o-pl:hover .o-name{fill:#fff}
+.o-pl.earth .o-name{fill:#a8dcff}
+.o-sring{fill:none;stroke:#e9d7a6;stroke-width:3.2;opacity:.85}
+.o-sring.t{stroke-width:1.4;opacity:.5}
+.o-trail{fill:none;stroke-linecap:round;stroke-width:3}
+.o-corona{transform-box:fill-box;transform-origin:center}
+.anim .o-corona{animation:corona 5s ease-in-out infinite alternate}
+@keyframes corona{to{transform:scale(1.14);opacity:.65}}
+.o-here{fill:none;stroke:#a8dcff;stroke-width:1.6;transform-box:fill-box;transform-origin:center;opacity:0}
+.o-here.on{opacity:.8}
+.anim .o-here.on{animation:here 2.4s ease-out infinite}
+@keyframes here{from{transform:scale(.7);opacity:.9}to{transform:scale(2.8);opacity:0}}
+.anim .o-draw{stroke-dasharray:1;animation:odraw 2.4s var(--ease) .3s backwards}
+@keyframes odraw{from{stroke-dashoffset:1}}
+.anim .o-fade{animation:fadein 1s ease backwards;animation-delay:calc(.5s + var(--i,0)*90ms)}
+@media(max-width:900px),(max-aspect-ratio:4/5) and (max-width:1090px){.o-name{font-size:17px;letter-spacing:.08em}.o-cap{font-size:17px;letter-spacing:.14em}}
+@media print{.orrery{display:none}}
 </style>
 </head>
 <body>
@@ -590,7 +575,7 @@ dialog[open]::backdrop{animation:fadein .4s ease}
 <section id="home" aria-label="Introduction">
   <div class="orbit-layer">
     <div class="pd pd-tiny" aria-hidden="true"><i class="ring b"></i><i class="ball"></i><i class="ring f"></i></div>
-    <figure class="kundli" id="kundli" role="img" aria-label="Srihari's birth chart (Rasi, Lahiri ayanamsa) for 3 April 2002, 07:35 IST, Ongole, Prakasam district: Lagna Aries 15°09′ with Venus 8°20′ and Mars 28°48′; Saturn 16°43′ and Rahu 27°35′ in Taurus; Jupiter 13°23′ in Gemini; Ketu 27°35′ in Scorpio; Moon 0°42′ in Sagittarius, Mula nakshatra; Sun 19°15′ and Mercury 14°47′ in Pisces." style="margin:0"></figure>
+    <figure class="orrery" id="orrery" role="img" aria-label="Illustration of the solar system with each planet placed where it was at the moment Srihari was born, then set in motion." style="margin:0"></figure>
   </div>
   <div class="wrap intro">
     <div class="copy">
@@ -1455,7 +1440,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const spaceEl=$('#space');
 let heroOn=true;
 if(io&&homeEl)new IntersectionObserver(es=>{heroOn=es[es.length-1].isIntersecting;fxKick()}).observe(homeEl);
-function spaceTick(dt){return kTick(dt)}
+function spaceTick(dt){return oTick(dt)}
 const flights=new Set();
 function launch(kind,opt={}){
   if(!spaceEl)return;
@@ -1507,158 +1492,118 @@ if(totop)totop.addEventListener('click',()=>{
   setTimeout(()=>totop.classList.remove('go'),1500);
   if('animate' in Element.prototype)launch('rocket',{up:true});
 });
-/* ===== Kundli: Rasi (D1) chart for 03 Apr 2002, 07:35 IST, Ongole (15.51°N 80.05°E), Lahiri ayanamsa =====
-   The square is the South Indian birth chart. Around it, each graha rides its own lane and moves along its true
-   sidereal path (daily Swiss Ephemeris positions from 60 days before birth to the first birthday), then rewinds. */
-const KEPH={"Mo":"16673,1438,1401,1362,1327,1295,1270,1249,1232,1218,1208,1198,1191,1187,1185,1188,1196,1210,1232,1262,1301,1345,1394,1444,1487,1520,1533,1529,1506,1468,1423,1375,1331,1290,1258,1233,1215,1202,1193,1189,1187,1187,1189,1194,1203,1215,1235,1259,1293,1332,1377,1424,1470,1506,1528,1533,1517,1485,1442,1393,1344,1300,1262,1232,1210,1196,1188,1184,1187,1191,1198,1207,1218,1233,1251,1273,1299,1332,1367,1406,1443,1475,1497,1505,1498,1476,1441,1398,1354,1310,1272,1239,1214,1198,1188,1185,1190,1197,1209,1225,1241,1260,1280,1302,1325,1349,1375,1400,1424,1444,1457,1463,1457,1441,1417,1384,1348,1310,1276,1244,1220,1201,1191,1188,1192,1203,1220,1240,1265,1291,1317,1342,1364,1384,1401,1412,1421,1426,1425,1420,1411,1396,1377,1352,1326,1297,1268,1242,1220,1202,1191,1189,1192,1205,1225,1251,1282,1317,1351,1384,1410,1429,1440,1442,1435,1424,1409,1391,1373,1353,1335,1315,1294,1272,1252,1231,1213,1199,1189,1185,1190,1203,1223,1252,1289,1330,1374,1414,1450,1473,1484,1479,1464,1440,1410,1380,1350,1325,1301,1281,1263,1246,1230,1216,1202,1192,1185,1183,1187,1199,1219,1247,1285,1329,1377,1426,1469,1501,1517,1515,1497,1465,1427,1387,1347,1313,1282,1259,1239,1224,1211,1201,1192,1187,1183,1184,1189,1200,1218,1243,1278,1320,1367,1416,1463,1501,1525,1531,1518,1490,1449,1405,1359,1317,1281,1250,1228,1210,1198,1190,1187,1185,1186,1192,1199,1211,1228,1251,1279,1314,1354,1396,1439,1476,1503,1517,1513,1494,1462,1421,1375,1331,1290,1255,1227,1206,1192,1186,1184,1187,1195,1205,1218,1235,1253,1274,1298,1324,1353,1384,1413,1441,1463,1476,1480,1470,1449,1419,1381,1340,1301,1263,1233,1208,1193,1184,1184,1190,1203,1220,1241,1265,1289,1313,1335,1355,1374,1390,1405,1416,1426,1430,1431,1425,1413,1391,1365,1334,1299,1266,1237,1211,1194,1184,1183,1190,1207,1230,1258,1291,1324,1355,1382,1402,1416,1420,1420,1416,1408,1399,1390,1379,1366,1350,1331,1307,1283,1256,1231,1209,1192,1183,1180,1188,1205,1231,1263,1303,1346,1386,1422,1448,1463,1465,1456,1438,1417,1393,1371,1349,1329,1311,1292,1274,1255,1235,1217,1201,1187,1180,1178,1186,1201,1226,1259,1301,1348,1395,1440,1475,1498,1505,1496,1474,1444,1409,1375,1341,1312,1286,1264,1245,1228,1213,1199,1190","Me":"27771,-83,-70,-56,-42,-28,-15,-1,10,21,32,42,50,59,66,73,79,86,90,96,100,105,108,113,115,120,122,125,128,130,133,136,138,140,143,145,147,149,151,153,155,157,159,162,163,165,168,169,172,174,175,178,181,182,184,187,189,191,194,195,198,200,202,203,205,207,208,209,209,210,209,209,208,206,203,201,198,193,189,184,179,173,167,160,154,147,140,132,125,117,109,102,94,85,77,69,61,52,43,36,26,18,10,2,-7,-14,-21,-28,-35,-40,-45,-50,-52,-55,-56,-57,-56,-55,-52,-49,-44,-40,-34,-28,-22,-14,-8,0,7,14,23,29,37,45,52,59,66,73,80,87,93,100,106,113,118,125,131,137,143,149,155,160,166,171,177,182,186,192,195,200,203,206,209,210,213,214,214,214,214,213,212,211,208,207,205,202,200,198,195,192,189,187,184,181,179,176,173,171,168,165,163,160,158,155,152,150,147,145,141,140,136,133,131,128,124,122,118,115,111,107,104,99,95,90,85,80,74,68,62,55,47,40,31,22,13,2,-8,-20,-30,-43,-54,-65,-77,-86,-96,-103,-108,-110,-112,-108,-103,-94,-84,-70,-56,-39,-21,-4,13,31,48,63,78,91,104,113,124,131,139,144,150,154,157,160,162,164,165,166,166,167,167,167,166,167,166,165,165,165,164,163,163,162,161,161,161,160,159,159,158,158,158,157,157,157,156,156,156,155,155,156,154,155,155,154,154,154,154,154,153,153,153,152,152,151,150,150,148,147,145,144,141,138,135,131,127,121,115,109,99,91,79,68,53,38,22,3,-16,-36,-55,-74,-92,-108,-119,-128,-133,-133,-128,-121,-111,-97,-83,-67,-52,-36,-21,-6,7,20,31,42,52,60,69,75,83,88,94,99,103,108,111,115,118,121,124,127,129,132,134,136,138,140,142,143,146,148,149,151,152,155,156,158,159,161,163,165,166,169,170,171,174,176,177,179,182,183,185,187,189,191,193,194,196,198,200,201,201,203,204,203,203,203,202,200,197,195","Ve":"29362,125,126,125,126,125,125,126,125,126,125,125,125,126,125,125,125,125,125,125,125,125,125,125,125,125,125,124,125,125,124,125,125,124,125,124,125,124,124,125,124,124,124,124,125,124,124,124,123,124,124,124,123,124,124,123,123,124,123,123,124,123,123,123,123,123,123,123,123,122,123,123,122,123,122,122,123,122,122,122,122,122,122,122,122,121,122,121,122,121,122,121,121,121,121,121,121,121,121,120,121,120,121,120,120,121,120,120,120,119,120,120,119,120,119,119,119,119,119,119,119,119,118,119,118,118,118,118,118,118,117,118,117,118,117,117,117,117,116,117,116,116,116,116,115,116,115,115,115,115,115,114,115,114,114,113,114,113,113,113,113,113,112,112,112,111,112,111,110,111,110,110,110,109,109,109,108,108,108,107,107,107,106,106,106,105,104,105,103,104,103,102,102,102,101,100,100,99,99,98,97,97,96,95,94,94,93,92,91,91,89,89,88,86,86,85,83,82,82,80,78,77,76,75,73,71,69,68,66,65,62,60,58,56,54,51,49,46,44,41,38,36,32,29,26,23,19,16,12,8,5,1,-4,-7,-11,-15,-20,-23,-27,-32,-35,-38,-43,-45,-48,-52,-53,-56,-58,-59,-60,-61,-61,-60,-60,-59,-58,-56,-54,-51,-49,-46,-42,-39,-35,-32,-27,-24,-19,-16,-11,-7,-3,1,6,9,13,17,20,24,28,31,34,38,41,43,46,50,51,55,56,59,62,63,66,68,69,72,73,75,77,78,80,81,83,84,86,86,88,89,91,91,92,94,94,95,97,96,98,99,99,100,101,102,102,102,104,104,104,105,106,106,107,107,108,108,108,109,110,109,110,111,111,111,112,111,113,112,113,113,113,113,114,114,114,115,114,115,115,116,115,116,116,116,116,117,116,117,117,117,117,117,118,117,118,118,118,118,118,118,119,118,119,118,119,119,119,119,119,119,119,119,120,119,120,119,120,120,120,119,120,120,120,120,121,120","Su":"28916,102,101,101,102,101,101,102,101,101,101,101,102,101,101,101,101,100,101,101,101,100,101,101,100,101,100,100,101,100,100,100,101,100,100,100,100,100,99,100,100,100,99,100,100,99,100,99,99,99,100,99,99,99,99,98,99,99,99,98,99,99,98,98,99,98,99,98,98,98,98,98,98,98,98,98,98,97,98,97,98,97,98,97,97,98,97,97,97,97,97,97,97,97,97,96,97,97,96,97,97,96,97,96,97,96,96,97,96,96,96,96,96,96,96,96,96,96,96,96,96,95,96,96,96,95,96,96,95,96,96,95,96,95,96,96,95,95,96,95,96,95,95,96,95,95,96,95,95,96,95,96,95,95,96,95,95,96,95,95,96,95,96,95,96,95,95,96,95,96,95,95,96,95,96,95,96,95,96,96,95,96,96,95,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,97,96,96,97,96,96,97,96,97,97,96,97,97,97,96,97,97,97,98,97,97,97,97,98,97,97,98,97,98,98,97,98,98,97,98,98,98,98,98,98,99,98,98,99,98,99,98,99,99,98,99,99,99,99,99,99,99,99,99,100,99,99,100,99,100,99,100,100,99,100,100,100,100,100,100,101,100,100,100,101,100,101,100,101,100,101,101,100,101,101,101,101,100,101,101,101,102,101,101,101,101,102,101,101,102,101,102,101,102,101,102,102,101,102,102,101,102,102,101,102,102,102,101,102,102,102,102,102,101,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,101,102,102,102,102,102,101,102,102,102,101,102,102,101,102,102,101,102,102,101,102,101,102,101,102,101,102,101,101,101,102,101,101,101,101,101,101,101,101,100,101,101,101,100,101,101,100,101,100,100,101,100,100,101,100,100,100,100,100,100,99,100,100,100,99,100,99,99,100,99,99,99,100,99,99,99,99,99,98,99,99,99","Ma":"34638,72,73,72,72,72,72,72,72,72,72,72,72,72,71,72,72,71,72,71,71,72,71,71,71,71,71,71,71,71,71,71,70,71,70,71,70,71,70,70,70,71,70,70,70,69,70,70,70,69,70,70,69,69,70,69,69,69,69,69,69,69,69,69,68,69,69,68,69,68,68,69,68,68,68,68,68,68,68,68,68,67,68,68,67,68,67,67,68,67,67,67,67,67,67,67,67,67,67,66,67,67,66,67,66,67,66,66,67,66,66,66,66,66,66,66,66,66,65,66,66,66,65,66,65,66,65,66,65,65,66,65,65,65,65,66,65,65,65,65,64,65,65,65,65,65,64,65,65,64,65,64,65,64,65,64,65,64,65,64,64,65,64,64,64,65,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,63,64,64,64,64,63,64,64,64,63,64,64,64,63,64,64,63,64,64,63,64,64,63,64,63,64,64,63,64,64,63,64,63,64,64,63,64,64,63,64,63,64,64,63,64,63,64,64,63,64,63,64,64,63,64,64,63,64,64,63,64,64,64,63,64,64,64,63,64,64,64,63,64,64,64,63,64,64,64,64,64,63,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,65,64,64,64,64,64,64,65,64,64,64,65,64,64,64,65,64,64,65,64,64,65,64,64,65,64,64,65,64,64,65,64,64,65,64,65,64,65,64,65,64,64,65,64,65,64,65,64,65,64,65,64,65,64,64,65,64,65,64,65,64,65,64,65,64,64,65,64,65,64,65,64,65,64,64,65,64,64,65,64,64,65,64,64,64,65,64,64,64,64,64,65,64,64,64,64,64,64,64,64,64,64,64,63,64,64,64,63,64,64,63,64,63,64,63,63,64,63,63,63,63,63,64,62,63,63,63,63,62,63,63,62,62,63,62","Ju":"7298,-9,-8,-8,-8,-8,-7,-6,-7,-6,-6,-6,-5,-5,-5,-4,-4,-4,-3,-3,-3,-2,-2,-2,-1,-1,-1,0,0,0,1,1,1,2,2,2,3,3,3,3,4,5,4,5,5,5,6,6,7,6,7,7,8,8,8,8,9,8,10,9,10,10,10,10,11,11,11,12,11,12,12,13,12,13,13,14,13,14,14,14,14,15,14,15,15,16,15,16,16,16,16,16,17,16,17,17,17,18,17,18,18,18,18,18,18,19,18,19,19,19,19,19,19,20,19,20,20,20,19,21,20,20,20,21,20,21,20,21,21,21,21,21,21,21,22,21,21,22,21,22,22,21,22,22,22,21,22,22,22,22,22,22,22,23,22,22,22,22,23,22,22,23,22,22,22,23,22,22,23,22,22,23,22,22,23,22,22,22,23,22,22,22,22,22,23,22,22,22,21,22,22,22,22,22,21,22,21,22,21,22,21,21,21,21,21,21,21,21,21,21,20,21,20,20,20,21,20,20,19,20,20,19,20,19,19,19,19,19,18,19,18,18,18,18,18,18,17,18,17,17,17,17,16,17,16,16,16,15,16,15,15,15,15,15,14,14,14,14,13,14,13,12,13,12,13,12,11,12,11,11,11,10,10,10,10,9,9,9,9,8,8,8,7,8,6,7,6,6,6,5,6,4,5,4,4,3,4,3,2,2,2,2,1,1,1,0,0,0,-1,-1,-1,-2,-2,-2,-3,-3,-3,-4,-4,-4,-5,-5,-5,-6,-5,-7,-6,-7,-7,-7,-8,-8,-8,-8,-9,-9,-9,-10,-10,-10,-10,-10,-11,-11,-11,-11,-12,-11,-12,-12,-12,-12,-13,-12,-13,-13,-13,-13,-13,-13,-13,-13,-14,-13,-13,-14,-13,-13,-14,-13,-13,-13,-13,-14,-13,-12,-13,-13,-13,-12,-12,-13,-12,-11,-12,-12,-11,-11,-11,-11,-11,-10,-10,-10,-10,-9,-9,-9,-9,-8,-8,-8,-8,-7,-7,-7,-6,-6,-6,-6,-5,-5,-4,-5,-4,-3,-4,-3,-2,-3,-2,-2,-1,-1,-1,-1","Sa":"4418,-1,-1,0,-1,0,0,0,0,1,0,1,1,2,1,2,1,2,3,2,2,3,3,3,3,4,3,4,4,4,5,4,5,5,5,5,5,6,5,6,6,6,7,6,7,7,7,7,7,7,8,7,8,8,8,8,9,8,9,8,9,9,9,9,10,9,10,9,10,10,10,10,10,11,10,11,10,11,11,11,10,11,12,11,11,11,12,11,12,12,11,12,12,12,12,12,12,12,12,13,12,12,13,12,13,12,13,12,13,13,12,13,13,13,13,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,12,13,13,13,13,13,12,13,13,13,12,13,12,13,12,13,12,13,12,12,12,13,12,12,12,12,12,11,12,12,11,12,11,12,11,11,11,11,11,11,11,11,11,10,11,10,10,10,10,10,10,10,10,9,10,9,9,9,9,9,9,8,9,8,8,8,8,8,8,7,8,7,7,7,7,7,6,7,6,6,6,6,5,6,5,5,5,5,4,5,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,1,2,1,1,0,1,0,0,0,0,0,-1,-1,0,-2,-1,-1,-2,-2,-2,-2,-3,-2,-3,-3,-3,-3,-4,-3,-4,-4,-4,-4,-5,-4,-5,-5,-5,-5,-6,-5,-6,-6,-6,-6,-6,-6,-7,-6,-7,-7,-7,-7,-7,-7,-7,-8,-7,-8,-7,-8,-8,-8,-8,-8,-8,-8,-8,-8,-8,-8,-8,-9,-8,-8,-8,-9,-8,-8,-8,-9,-8,-8,-8,-8,-8,-8,-8,-8,-8,-7,-8,-8,-7,-8,-7,-7,-7,-7,-7,-7,-7,-6,-7,-6,-6,-6,-6,-6,-6,-5,-6,-5,-5,-5,-5,-4,-5,-4,-4,-4,-4,-4,-3,-3,-4,-2,-3,-3,-2,-2,-2,-2,-2,-1,-2,-1,0,-1,-1,0,0,0,0,1,0,1,1,1,1,2,2,2,2,2,3,2,3,3,3,4,3,4,4,4,4,5,4,5,5,5,6,5,6,5,6,6,7,6,7,6,7"};
-const kEl=$('#kundli');
-const RASI=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena'];
-const SIGN=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
-const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const LAGNA=15.161,K0=60,KN=425,BIRTH=Date.UTC(2002,3,3,2,5);
-const GRAHA=[
-  {k:'Mo',n:'Moon',s:'Chandra',c:'#ebe9f3',lane:0},
-  {k:'Me',n:'Mercury',s:'Budha',c:'#78e2a8',lane:1},
-  {k:'Ve',n:'Venus',s:'Shukra',c:'#f4c8ff',lane:2},
-  {k:'Su',n:'Sun',s:'Surya',c:'#ffad4d',lane:3,r:13.5},
-  {k:'Ma',n:'Mars',s:'Mangala',c:'#ff6049',lane:4},
-  {k:'Ju',n:'Jupiter',s:'Guru',c:'#ffd96e',lane:5},
-  {k:'Sa',n:'Saturn',s:'Shani',c:'#8caeff',lane:6},
-  {k:'Ra',n:'Rahu',s:'Rahu',c:'#b9adeb',lane:7,node:0},
-  {k:'Ke',n:'Ketu',s:'Ketu',c:'#dcb48a',lane:7,node:180}
+/* ===== Orrery: each planet starts where it was at the moment Srihari was born, then the system is set in motion =====
+   Heliocentric longitudes come from JPL's approximate Keplerian elements (within ~0.15° of Swiss Ephemeris here),
+   drawn in the sidereal frame. Orbit sizes are not to scale. */
+const oEl=$('#orrery');
+const AYAN=23.857,RAD=Math.PI/180;
+const ORB=[ // name, drawn orbit radius, body radius, shading colours, elements at the moment of birth [a e I L varpi Omega] and rates per century
+  {n:'Mercury',r:92,s:6,g:['#ece6de','#958c82','#3a3531'],el:[0.38709928,0.20563636,7.0048451,3618.5542,77.46141,48.327943],dt:[3.7e-7,1.906e-5,-.00594749,149472.67411175,.16047689,-.12534081]},
+  {n:'Venus',r:130,s:9.5,g:['#fff4d8','#e7b766','#7a4a1b'],el:[0.72333575,0.0067757951,3.3946583,1499.8705,131.60253,76.673589],dt:[3.9e-6,-4.107e-5,-.0007889,58517.81538729,.00268329,-.27769418]},
+  {n:'Earth',r:172,s:10,g:['#d2f3ff','#3d8fe6','#0b2d68'],el:[1.0000027,0.016710241,-0.00030688476,911.21361,102.94496,0],dt:[5.62e-6,-4.392e-5,-.01294668,35999.37244981,.32327364,0],earth:1},
+  {n:'Mars',r:214,s:7.5,g:['#ffc6a6','#d5582b','#561806'],el:[1.5237108,0.093395875,1.8495083,426.50914,-23.933621,49.55295],dt:[1.847e-5,7.882e-5,-.00813131,19140.30268499,.44441088,-.29257343]},
+  {n:'Jupiter',r:300,s:21,g:null,el:[5.2028844,0.048383255,1.3043556,102.74256,14.733266,100.47852],dt:[-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106]},
+  {n:'Saturn',r:360,s:14.5,g:['#fff2c8','#dbb76f','#6a4f22'],el:[9.5366478,0.053850306,2.4860355,77.486267,92.589443,113.65592],dt:[-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794],ring:1},
+  {n:'Uranus',r:416,s:11.5,g:['#e8feff','#82dce4','#226a76'],el:[19.18912,0.04725645,0.77258312,322.88803,170.96347,74.01788],dt:[-.00196176,-4.397e-5,-.00242939,428.48202785,.40805281,.04240589]},
+  {n:'Neptune',r:462,s:11.5,g:['#cddcff','#4c70ef','#13226a'],el:[30.069929,0.0085916297,1.7700514,-50.200061,44.957501,131.78411],dt:[.00026291,5.105e-5,.00035372,218.45945325,-.32241464,-.00508664]}
 ];
-const LANES=[267,286,305,324,343,362,381,400],GH=178,GW=GH/2;
-// South Indian layout: fixed cell for each sign, running clockwise from Meena at the top left.
-const CELL=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];
-for(const g of GRAHA){
-  if(g.node!=null)continue;
-  let v=0;g.a=Float64Array.from(KEPH[g.k].split(','),x=>(v+=+x)/100);
+function helio(p,d){ // sidereal heliocentric longitude in degrees, d days after birth
+  const T=d/36525,[a,e,I,L,w,O]=p.el.map((v,i)=>v+p.dt[i]*T);
+  const M=((L-w)%360)*RAD;let E=M;
+  for(let k=0;k<6;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  const om=(w-O)*RAD,Om=O*RAD,ci=Math.cos(I*RAD),co=Math.cos(om),so=Math.sin(om),cO=Math.cos(Om),sO=Math.sin(Om);
+  const x=(co*cO-so*sO*ci)*xp+(-so*cO-co*sO*ci)*yp,y=(co*sO+so*cO*ci)*xp+(-so*sO+co*cO*ci)*yp;
+  return Math.atan2(y,x)/RAD-AYAN;
 }
-const norm=L=>(L%360+360)%360;
-function lonAt(g,d){
-  if(g.node!=null)return norm(57.5969-.052992*d+g.node);  // mean node
-  const x=Math.max(0,Math.min(KN-1e-6,d+K0)),i=x|0;
-  return norm(g.a[i]+(g.a[i+1]-g.a[i])*(x-i));
-}
-// Wheel angle: clockwise from the top, so each sign sits outside its own square cell.
-const pol=(r,L)=>{const a=(L-30)*Math.PI/180;return[r*Math.sin(a),-r*Math.cos(a)]};
-const P=(r,L)=>pol(r,L).map(n=>n.toFixed(1)).join(' ');
-const dms=L=>{const d=L%30;return (d|0)+'°'+String(Math.floor(d%1*60)).padStart(2,'0')+'′'};
-const signOf=L=>Math.floor(norm(L)/30);
-function kBuild(){
-  let s='<svg class="k-svg" viewBox="-540 -540 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
-    '<defs><filter id="kglow" x="-1.5" y="-1.5" width="4" height="4"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
-    '<circle class="k-disc" r="500"/><circle class="k-spin" r="522"/>';
-  const sector=(r0,r1,a,b)=>`M${P(r1,a)}A${r1} ${r1} 0 0 1 ${P(r1,b)}L${P(r0,b)}A${r0} ${r0} 0 0 0 ${P(r0,a)}Z`;
-  s+=`<path class="k-lsec k-fade" d="${sector(418,474,0,30)}"/>`;
-  for(const r of [418,474,500])s+=`<circle class="k-ring k-draw" r="${r}" pathLength="1"/>`;
+const oXY=(r,L)=>[r*Math.cos(L*RAD),-r*Math.sin(L*RAD)];
+const oP=(r,L)=>oXY(r,L).map(n=>n.toFixed(1)).join(' ');
+function oBuild(){
+  let s='<svg class="o-svg" viewBox="-540 -540 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+
+    '<radialGradient id="o-sun"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd46c"/><stop offset=".75" stop-color="#ff9533"/><stop offset="1" stop-color="#ff6a2b"/></radialGradient>'+
+    '<radialGradient id="o-glow"><stop offset="0" stop-color="#ffb14a" stop-opacity=".6"/><stop offset=".35" stop-color="#ff7a2b" stop-opacity=".2"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="o-night"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient>'+
+    '<radialGradient id="o-hi" cx=".35" cy=".33" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="o-jb" x1="0" y1="0" x2="0" y2="1">'+[['0','#e9d3b2'],['.16','#c48d5c'],['.27','#f2e2c6'],['.4','#b97f4e'],['.5','#f4e6ce'],['.6','#cf9c69'],['.72','#eedabd'],['.86','#b88251'],['1','#d6b690']].map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')+'</linearGradient>'+
+    '<path id="o-top" d="M-516 0A516 516 0 0 1 516 0"/><path id="o-bot" d="M-528 0A528 528 0 0 0 528 0"/>';
+  ORB.forEach((p,i)=>{if(p.g)s+=`<radialGradient id="o-g${i}" cx=".38" cy=".36" r=".75"><stop offset="0" stop-color="${p.g[0]}"/><stop offset=".55" stop-color="${p.g[1]}"/><stop offset="1" stop-color="${p.g[2]}"/></radialGradient>`});
+  s+='</defs><circle class="o-spin" r="508"/>';
+  for(const r of [474,496])s+=`<circle class="o-ring o-draw" r="${r}" pathLength="1"/>`;
   let t='',dv='';
-  for(let d=0;d<360;d++){if(d%30){const len=d%5?7:14;t+=`M${P(500,d)}L${P(500-len,d)}`}else dv+=`M${P(418,d)}L${P(500,d)}`}
-  s+=`<path class="k-tick k-fade" d="${t}"/><path class="k-div k-fade" d="${dv}"/>`;
-  RASI.forEach((n,i)=>{
-    const th=norm(i*30-15),flip=th>90&&th<270;
-    s+=`<text class="k-sign k-fade${i===signOf(LAGNA)?' on':''}" style="--i:${i}" transform="rotate(${flip?th+180:th}) translate(0 ${flip?446:-446})">${n.toUpperCase()}</text>`;
+  for(let d=0;d<360;d++){if(d%30){const len=d%5?6:12;t+=`M${oP(496,d)}L${oP(496-len,d)}`}else dv+=`M${oP(474,d)}L${oP(496,d)}`}
+  s+=`<path class="o-tick o-fade" d="${t}"/><path class="o-div o-fade" d="${dv}"/>`;
+  s+='<text class="o-cap o-fade"><textPath href="#o-top" startOffset="50%" text-anchor="middle">SOLAR SYSTEM · THE MOMENT SRIHARI WAS BORN</textPath></text>';
+  s+='<text class="o-cap s o-fade"><textPath href="#o-bot" startOffset="50%" text-anchor="middle" id="o-status"></textPath></text>';
+  ORB.forEach((p,i)=>s+=`<circle class="o-orbit o-draw${p.earth?' earth':''}" r="${p.r}" pathLength="1"/>`);
+  // Asteroid belt between Mars and Jupiter
+  let seed=7741;const rn=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  s+='<g class="o-belt o-fade" style="--i:4">';
+  for(let k=0;k<170;k++){const [x,y]=oXY(238+rn()*28,rn()*360);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.8+rn()*1.3).toFixed(2)}" opacity="${(.2+rn()*.5).toFixed(2)}"/>`}
+  s+='</g>';
+  // Sun
+  s+='<circle class="o-corona" r="120" fill="url(#o-glow)"/><circle r="44" fill="url(#o-sun)"/><circle r="44" fill="url(#o-hi)" opacity=".6"/>';
+  ORB.forEach(p=>{s+='<g>';for(let j=0;j<6;j++)s+=`<path class="o-trail" stroke="${p.g?p.g[1]:'#d6a676'}" opacity="${(.5-j*.08).toFixed(2)}"/>`;s+='</g>'});
+  ORB.forEach((p,i)=>{
+    const ring=(half)=>`<g transform="rotate(-22)"><path class="o-sring" d="M${half?31:-31} 0A31 9 0 0 1 ${half?-31:31} 0"/><path class="o-sring t" d="M${half?37:-37} 0A37 11 0 0 1 ${half?-37:37} 0"/></g>`;
+    s+=`<g class="o-pl o-fade${p.earth?' earth':''}" style="--i:${i}">`;
+    if(p.ring)s+=ring(0);
+    s+=`<circle r="${p.s}" fill="url(#${p.g?'o-g'+i:'o-jb'})"/>`;
+    if(!p.g)s+=`<circle r="${p.s}" fill="url(#o-hi)"/>`;
+    s+=`<circle class="o-sh" r="${p.s}" fill="url(#o-night)"/>`;
+    if(p.ring)s+=ring(1);
+    if(p.earth)s+=`<circle class="o-orbit moon" r="20"/><circle class="o-moon" r="3.3" fill="#e9e7f0"/><circle class="o-here" r="${p.s+3}"/>`;
+    s+=`<text class="o-name" y="${p.s+19}">${p.n.toUpperCase()}</text><circle class="hit" r="${Math.max(p.s+8,18)}" fill="transparent"/></g>`;
   });
-  LANES.forEach((r,i)=>s+=`<circle class="k-lane${i===7?' node':''}" r="${r}"/>`);
-  for(const g of GRAHA){const L=lonAt(g,0),r=LANES[g.lane];s+=`<path class="k-natal" stroke="${g.c}" d="M${P(r-8,L)}L${P(r+8,L)}"/>`}
-  // Ascendant pointer
-  s+=`<path class="k-asc" d="M${P(254,LAGNA)}L${P(414,LAGNA)}"/>`;
-  const [hx,hy]=pol(508,LAGNA),[tx,ty]=pol(530,LAGNA);
-  s+=`<path class="k-asc-head" transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${LAGNA-30})" d="M0 6l-8-14h16Z"/>`;
-  // South Indian grid
-  const H=GH,W=GW;
-  s+=`<g class="k-fade" style="--i:3"><path class="k-grid" d="M${-H} ${-H}H${H}V${H}H${-H}ZM${-H} ${-H+W}H${H}M${-H} ${H-W}H${H}M${-H+W} ${-H}V${H}M${H-W} ${-H}V${H}M0 ${-H}V${-H+W}M0 ${H-W}V${H}M${-H} 0H${-H+W}M${H-W} 0H${H}"/>`;
-  const ls=signOf(LAGNA);
-  CELL.forEach(([c,r],i)=>{
-    const x=-H+c*W,y=-H+r*W,cx=x+W/2,cy=y+W/2;
-    s+=`<rect class="k-cell hit" data-sign="${i}" x="${x}" y="${y}" width="${W}" height="${W}"/>`;
-    s+=`<text class="k-house" x="${x+W-7}" y="${y+W-8}">${(i-ls+12)%12+1}</text>`;
-    const rows=GRAHA.filter(g=>signOf(lonAt(g,0))===i).map(g=>[lonAt(g,0)%30,g.k,g.c]);
-    if(i===ls){rows.push([LAGNA%30,'As','#ff8048']);s+=`<path class="k-mark" d="M${x} ${y+22}L${x+22} ${y}"/>`}
-    rows.sort((a,b)=>a[0]-b[0]).forEach(([deg,k,col],j)=>{
-      s+=`<text class="k-pl" x="${cx}" y="${(cy+(j-(rows.length-1)/2)*23).toFixed(1)}"><tspan fill="${col}">${k}</tspan><tspan class="d"> ${String(deg|0).padStart(2,'0')}°</tspan></text>`;
-    });
-  });
-  s+=`<rect x="${-W+.7}" y="${-W+.7}" width="${2*W-1.4}" height="${2*W-1.4}" fill="#06070bcc"/>`;
-  s+=`<text class="k-c1" y="-56"></text><text class="k-c2" y="-14"></text><text class="k-c3" y="20"></text><text class="k-c4" y="44"></text><text class="k-c5" y="72"></text></g>`;
-  // Trails and bodies
-  for(const g of GRAHA){
-    s+=`<g class="k-trails">`;for(let j=0;j<6;j++)s+=`<path class="k-trail" stroke="${g.c}" opacity="${(.5-j*.08).toFixed(2)}"/>`;s+='</g>';
-  }
-  GRAHA.forEach((g,i)=>{
-    s+=`<g class="k-gr${g.node!=null?' node':''}" data-g="${i}" style="color:${g.c}"><circle r="${g.r||12}" fill="${g.c}" filter="url(#kglow)" opacity=".55"/><circle class="b" r="${g.r||12}" fill="${g.c}"/><text>${g.k}</text><circle class="hit" r="20" fill="transparent"/></g>`;
-  });
-  s+=`<text class="k-asc-txt" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${LAGNA-30})">ASC</text>`;
   return s+'</svg>';
 }
-let kd=-60,kPhase=0,kPT=0,kLast=0,kHover=null,kBuilt=false,kNow=-1;
-const KSEQ=[ // [duration s, from day, to day, label]
-  [3.6,-60,0,'ARRIVING AT BIRTH'],
-  [5,0,0,null],
-  [46,0,365,'TRANSITS · YEAR ONE'],
-  [2.6,365,365,'FIRST BIRTHDAY'],
-  [4.2,365,0,'REWINDING']
+const OSEQ=[ // [seconds, from day, to day, caption]
+  [3.8,-420,0,'ARRIVING AT THE MOMENT OF BIRTH'],
+  [5,0,0,'BIRTH ALIGNMENT'],
+  [26,0,1300,'ORBITS IN MOTION'],
+  [1.4,1300,1300,'ORBITS IN MOTION'],
+  [4.6,1300,0,'RETURNING TO BIRTH ALIGNMENT']
 ];
-const kEase=[p=>1-Math.pow(1-p,3),p=>p,p=>.5-.5*Math.cos(Math.PI*p),p=>p,p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2];
-let kB,kT,kCells,kC;
-if(kEl){
-  kEl.innerHTML=kBuild();kBuilt=true;
-  const svg=$('svg',kEl);
-  kB=all('.k-gr',svg);kT=all('.k-trails',svg).map(g=>[...g.children]);kCells=all('.k-cell',svg);
-  kC=[1,2,3,4,5].map(n=>$('.k-c'+n,svg));
-  const pick=e=>{const el=e.target instanceof Element?e.target.closest('[data-g],[data-sign]'):null;return el?(el.dataset.g!=null?{g:+el.dataset.g}:{sign:+el.dataset.sign}):null};
-  svg.addEventListener('pointerover',e=>{kHover=pick(e);kRender(true)});
-  svg.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'){kHover=null;kRender(true)}});
-  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!svg.contains(e.target)&&kHover){kHover=null;kRender(true)}});
-  if(!anim||paused){kd=0;kPhase=1}
-  kRender(true);
+const oEase=[p=>1-Math.pow(1-p,3),p=>p,p=>.5-.5*Math.cos(Math.PI*p),p=>p,p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2];
+let od=-420,oPhase=0,oPT=0,oRate=0,oBuilt=false,oG,oSh,oTr,oMoon,oHere,oBelt,oStat;
+if(oEl){
+  oEl.innerHTML=oBuild();oBuilt=true;
+  const svg=$('svg',oEl);
+  oG=all('.o-pl',svg);oSh=all('.o-sh',svg);oTr=all('.o-trail',svg);oMoon=$('.o-moon',svg);oHere=$('.o-here',svg);oBelt=$('.o-belt',svg);oStat=$('#o-status',svg);
+  if(!anim||paused){od=0;oPhase=1}
+  oRender();
 }
-function kDate(d){
-  const t=new Date(BIRTH+d*864e5+19800e3);
-  return String(t.getUTCDate()).padStart(2,'0')+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()+(Math.abs(d)<.02?' · 07:35':'');
-}
-function kSet(el,v){if(el.textContent!==v)el.textContent=v}
-function kRender(force){
-  if(!kBuilt)return;
-  const span=Math.max(-40,Math.min(40,kLast*.32)); // kLast: simulated days per second, signed
-  GRAHA.forEach((g,i)=>{
-    const L=lonAt(g,kd),[x,y]=pol(LANES[g.lane],L);
-    kB[i].setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-    kB[i].classList.toggle('on',kHover?.g===i);
-    const segs=kT[i];
-    if(Math.abs(span)<.05){if(segs[0].getAttribute('d'))segs.forEach(p=>p.setAttribute('d',''));return}
-    let pts=[];for(let k=0;k<=18;k++)pts.push(P(LANES[g.lane],lonAt(g,kd-span*k/18)));
-    segs.forEach((p,j)=>p.setAttribute('d','M'+pts.slice(j*3,j*3+4).join('L')));
+function oRender(){
+  if(!oBuilt)return;
+  const span=Math.max(-160,Math.min(160,oRate*.35));
+  ORB.forEach((p,i)=>{
+    const L=helio(p,od),[x,y]=oXY(p.r,L);
+    oG[i].setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    oSh[i].setAttribute('transform',`rotate(${(-L).toFixed(1)})`);
+    const segs=oTr.slice(i*6,i*6+6);
+    if(Math.abs(span)<.05){if(segs[0].getAttribute('d'))segs.forEach(e=>e.setAttribute('d',''));return}
+    const pts=[];for(let k=0;k<=18;k++)pts.push(oP(p.r,helio(p,od-span*k/18)));
+    segs.forEach((e,j)=>e.setAttribute('d','M'+pts.slice(j*3,j*3+4).join('L')));
   });
-  const moving=KSEQ[kPhase][1]!==KSEQ[kPhase][2]&&anim&&!paused;
-  kCells.forEach((c,i)=>{c.classList.toggle('on',kHover?.sign===i)});
-  let lines;
-  if(kHover?.g!=null){
-    const g=GRAHA[kHover.g],L=lonAt(g,kd),sg=signOf(L),nk=Math.floor(L/(360/27)),pada=Math.floor(L%(360/27)/(360/108))+1;
-    lines=[g.s.toUpperCase(),g.n,RASI[sg]+' '+dms(L),NAK[nk]+' · pada '+pada,'HOUSE '+((sg-signOf(LAGNA)+12)%12+1)+(Math.abs(kd)<.02?' · NATAL':' · '+kDate(kd).toUpperCase())];
-  }else if(kHover?.sign!=null){
-    const i=kHover.sign,h=(i-signOf(LAGNA)+12)%12+1;
-    const who=GRAHA.filter(g=>signOf(lonAt(g,0))===i).map(g=>g.n);if(i===signOf(LAGNA))who.unshift('Lagna');
-    lines=['HOUSE '+h+(h===1?' · LAGNA':''),RASI[i],SIGN[i],who.length?who.join(' · '):'No grahas at birth','RASI '+(i+1)+' OF 12'];
-  }else{
-    const lab=moving||kPhase===3?KSEQ[kPhase][3]:'LAGNA MESHA '+dms(LAGNA);
-    lines=['JANMA KUNDLI','Srihari',kDate(kd),'Ongole, Prakasam',kPhase===2&&moving?'TRANSIT · DAY '+Math.round(kd):lab];
-  }
-  lines.forEach((v,i)=>kSet(kC[i],v));
+  const [mx,my]=oXY(20,240.71+13.176358*od);  // the Moon, as seen from Earth
+  oMoon.setAttribute('cx',mx.toFixed(1));oMoon.setAttribute('cy',my.toFixed(1));
+  oBelt.setAttribute('transform',`rotate(${(-od*360/1680).toFixed(2)})`);
+  const still=!anim||paused;
+  oHere.classList.toggle('on',still||oPhase===1);
+  const cap=still?'BIRTH ALIGNMENT':OSEQ[oPhase][3];
+  if(oStat.textContent!==cap)oStat.textContent=cap;
 }
-function kTick(dt){
-  if(!kBuilt||!heroOn)return false;
+function oTick(dt){
+  if(!oBuilt||!heroOn)return false;
   if(paused||!anim){
-    if(kd!==0||kLast!==0||kPhase!==1){kd=0;kLast=0;kPhase=1;kPT=0;kRender(true)}
-    return false;
+    if(od!==0||oRate!==0||oPhase!==1){od=0;oRate=0;oPhase=1;oPT=0}
+    oRender();return false;
   }
-  kPT+=dt;
-  let [dur,a,b]=KSEQ[kPhase];
-  if(kPT>=dur){kPT-=dur;kPhase=kPhase===4?1:kPhase+1;[dur,a,b]=KSEQ[kPhase]}
-  const p=Math.min(1,kPT/dur),nd=a+(b-a)*kEase[kPhase](p);
-  kLast=dt>0?(nd-kd)/dt:0;kd=nd;
-  kRender();
+  oPT+=dt;
+  let [dur,a,b]=OSEQ[oPhase];
+  if(oPT>=dur){oPT-=dur;oPhase=oPhase===4?1:oPhase+1;[dur,a,b]=OSEQ[oPhase]}
+  const nd=a+(b-a)*oEase[oPhase](Math.min(1,oPT/dur));
+  oRate=dt>0?(nd-od)/dt:0;od=nd;
+  oRender();
   return true;
 }
 try{init()}catch{fallback()}
